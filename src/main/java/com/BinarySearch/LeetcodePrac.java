@@ -4,7 +4,9 @@ import java.util.*;
 
 public class LeetcodePrac {
     public static void main(String[] args) {
-        int[][] grid = new int[][]{{3, 2}, {1, 0}};        System.out.println(countNegatives(grid));
+        int[] nums1 = new int[]{1, 2, 3};
+        int[] nums2 = new int[]{2, 4};
+         System.out.println(getCommon(nums1,nums2));
     }
 
 
@@ -358,6 +360,7 @@ public class LeetcodePrac {
     public static int countNegatives(int[][] grid) {
     int m = grid.length;
     int count =0;
+        //TC: O(N) , SC:O(1)
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < grid[i].length; j++) {
                 if(grid[i][j] <0){
@@ -366,5 +369,221 @@ public class LeetcodePrac {
             }
         }
         return count;
+    }
+
+    public static int countNegativesOpt(int[][] grid) {
+        int m = grid.length;
+        int n = grid[0].length;
+        int row = 0;
+        int col = n - 1;
+        int count = 0;
+        while (row < m && col >= 0) {
+            if (grid[row][col] < 0) {
+                count += m - row;
+                col--;
+            } else {
+                row++;
+            }
+        }
+        return count;
+    }
+
+    public static int maximumCount(int[] nums) {
+    int pos =0, neg =0;
+    //TC: O(N)    SC: O(1)
+    for(int num : nums){
+        if(num > 0){
+            pos++;
+        }
+        else if(num <0){
+            neg++;
+        }
+        else{
+            continue;
+        }
+    }
+    return Math.max(pos,neg);
+    }
+
+    public static int maximumCountOpt(int[] nums) {
+        int pos =0, neg =0;
+        int n = nums.length;
+        int start = 0 ,end = nums.length-1;
+        while(start <= end){
+            int mid = start+ (end-start)/2;
+            if(nums[mid] <= 0){
+                start = mid+1;
+            }
+            else {
+                end = mid-1;
+            }
+        }
+        neg = start;
+        pos = n - 3;
+        return Math.max(neg,pos);
+}
+
+
+        public static int countSubarrays(int[] nums) {
+            int count =0 ;
+            for(int i =0 ; i<nums.length; i++){
+                boolean isVisited = false;
+                for(int j = i+1; j<nums.length; j++){
+                    if(isVisited){
+                        break;
+                    }
+                    if(nums[i] == nums[j]){
+                        count++;
+                        isVisited = true;
+                    }
+                }
+            }
+            return count;
+        }
+
+    public static int minSubArrayLen(int target, int[] nums) {
+        int miniLen = Integer.MAX_VALUE;
+        for (int i = 0; i < nums.length; i++) {
+            int sum = 0;
+            int cuurLen = 0;
+            for (int j = i; j <nums.length ; j++) {
+                sum+=nums[j];
+                if(sum >= target){
+                    cuurLen = j-i+1;
+                    miniLen = Math.min(cuurLen,miniLen);
+                    break;
+                }
+            }
+        }
+        return miniLen;
+    }
+
+    public static int minSubArrayLenOpt(int target, int[] nums) {
+        int sum = 0;
+        int l = 0;
+        int miniLength = Integer.MAX_VALUE;
+        for (int i = 0; i < nums.length; i++) {
+            sum += nums[i];
+            while (sum >= target) {
+                miniLength = Math.min(miniLength, i - l + 1);
+                sum -= nums[l];
+                l++;
+            }
+        }
+        return miniLength == Integer.MAX_VALUE ? 0 : miniLength;
+    }
+
+    // Overall  TC : O(N+k) , SC : O(N)
+    public static int findKthPositive(int[] arr, int k) {
+        // TC : O(N) , SC : O(N)
+        HashSet<Integer> set = new HashSet<>();
+        // TC : O(N)
+        for(int num : arr){
+        set.add(num);
+        }
+        int num = 1;
+        int missingNum  = 0;
+        int count = 0;
+        // TC : O(K)
+        while(count < k ){
+            if(!set.contains(num)){
+                missingNum = num;
+                count++;
+            }
+            num++;
+        }
+        return missingNum;
+    }
+
+    public static long minimalKSum(int[] nums, int k) {
+    long sum = 0 ;
+    int num = 1, count = 0 ;
+    // TC : O(N) , SC : O(N)
+    HashSet<Integer> set  = new HashSet<>();
+    for(int i : nums){
+        set.add(i);
+    }
+        // TC : O(K)
+    while(count<k){
+       if(!set.contains(num)){
+           sum+=num;
+           count++;
+       }
+       num++;
+    }
+    return sum;
+    }
+
+    public static int specialArray(int[] nums) {
+        // TC : O(N)^2 , SC:O(N)
+        for (int i = 1; i <= nums.length; i++) {
+            int count = 0, x = i;
+            for (int num : nums) {
+                if (num >= x) {
+                    count++;
+                }
+            }
+            if (x == count) {
+                return x;
+            }
+        }
+        return -1;
+    }
+
+    public static int specialArrayOpt(int[] nums) {
+        // TC : O(N)^2 , SC:O(N)
+        Arrays.sort(nums);
+        for (int i = 1; i <= nums.length; i++) {
+        int s = 0;
+        int e = nums.length-1;
+        while(s<=e){
+            int mid = s + (e-s)/2;
+            if(nums[mid] >= i){
+               e = mid -1;
+            }else{
+              s = mid+1;
+            }
+        }
+        int count = nums.length-s;
+        if(count == i){
+            return i;
+        }
+        }
+        return -1;
+    }
+
+    // TC : O(M+N) , SC:O(M)
+    public static int getCommon(int[] nums1, int[] nums2) {
+        // O(1)
+        HashSet<Integer>set = new HashSet<>();
+        // TC : O(M) , SC:O(M)
+        for(int num : nums1){
+        set.add(num);
+    }
+        // TC : O(N)
+        for (int i = 0; i < nums2.length; i++) {
+            if(set.contains(nums2[i])){
+                return nums2[i];
+            }
+        }
+        return -1;
+    }
+
+    // TC : O(M+N) , SC:O(1)
+    public static int getCommonOpy(int[] nums1, int[] nums2) {
+        int i = 0, j = 0;
+        while (i < nums1.length && j < nums2.length) {
+            if (nums1[i] == nums2[j]) {
+                return nums1[i];
+            }
+            else if (nums1[i] < nums2[j]) {
+                i++;
+            }
+            else {
+                j++;
+            }
+        }
+
+        return -1;
     }
 }
